@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achadinhos Imperdíveis</title>
+<meta name="claude:search" content="Página de links da bio do perfil Achadinhos Imperdíveis, no estilo Linktree. Mostra os produtos que aparecem nos vídeos, cada um com foto, nome e botão para comprar no Mercado Livre, mais um botão para ver todos os achadinhos. Visual rosa claro com logo em letra cursiva e corações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fde7ee,#2a1119);--card:light-dark(#ffffff,#3a1822);--ink:light-dark(#3b1a24,#fbe3ea);--soft:light-dark(#8a5a68,#d9a9b7);--rose:#d6336c;--rose2:light-dark(#f8c9d6,#5a2333);--ml:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 40px}
+header{text-align:center}
+.logo{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#fff 55%,#f9d3df 100%);border:3px solid #fff;box-shadow:0 6px 20px rgba(214,51,108,.25);display:grid;place-content:center;color:#2b1a1f}
+.logo svg{display:block;margin:0 auto}
+.logo b{font:700 25px/0.95 "Dancing Script",cursive;display:block}
+.logo i{font:700 17px/1 "Dancing Script",cursive;display:block;font-style:normal}
+h1{font:800 22px/1.1 Nunito,sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--soft)}
+h2{font:800 17px/1.2 Nunito,sans-serif;margin:30px 0 12px}
+.p{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px;box-shadow:0 4px 14px rgba(120,30,60,.1);margin-bottom:12px}
+.p img{width:112px;height:112px;object-fit:contain;background:#fff;border-radius:14px}
+.p h3{font:800 16px/1.25 Nunito,sans-serif;margin:0 0 4px}
+.p small{display:block;color:var(--soft);font-size:13px;margin-bottom:8px}
+.p .tag{display:inline-block;background:var(--rose2);color:var(--ink);font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:99px;font-weight:800;text-decoration:none;padding:10px 16px}
+.p a.btn{background:var(--ml);color:#2d3277}
+.all{background:var(--rose);color:#fff;font-size:17px;margin-top:22px;box-shadow:0 6px 18px rgba(214,51,108,.3)}
+a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo" aria-hidden="true">
+<svg width="30" height="16" viewBox="0 0 30 16"><path d="M8 15C2 10 1 7 2.5 4.5 4 2 7 2.5 8 5c1-2.5 4-3 5.5-.5C15 7 14 10 8 15z" fill="none" stroke="#d6336c" stroke-width="1.6"/><path d="M21 12c-4.5-3.6-5-6-4-7.8 1.1-1.8 3.3-1.4 4 .4.7-1.8 2.9-2.2 4-.4 1 1.8.5 4.2-4 7.8z" fill="#d6336c"/></svg>
+<b>Achadinhos</b><i>Imperdíveis</i>
+</div>
+<h1>@top.aachadinhos</h1>
+<p>Os produtos dos vídeos, todos num lugar só</p>
+</header>
+
+<h2>Dos vídeos recentes</h2>
+<div id="lista"></div>
+
+<a class="btn all" href="https://meli.la/334QgEY">Ver todos os achadinhos no Mercado Livre</a>
+
+<footer>Links de afiliado: você paga o mesmo preço e ajuda o perfil a continuar.<br>Preços podem mudar, confira no Mercado Livre.</footer>
+</main>
+<script>
+{
+const produtos = [
+  {nome:"Aspirador WAP High Speed Plus 3 em 1", info:"Vertical e portátil, 1350W, filtro HEPA", tag:"Novo vídeo", img:"img/aspirador-wap.jpg", link:"https://meli.la/334QgEY"}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("lista").innerHTML = produtos.map(p => `
+<article class="p">
+  <img src="${esc(p.img)}" alt="${esc(p.nome)}">
+  <div>
+    ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+    <h3>${esc(p.nome)}</h3>
+    <small>${esc(p.info)}</small>
+    <a class="btn" href="${esc(p.link)}">Ver no Mercado Livre</a>
+  </div>
+</article>`).join("");
+}
+</script>
+</body>
+</html>
